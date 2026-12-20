@@ -1,0 +1,73 @@
+html
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聴覚過敏 聞こえ方シミュレーター</title>
+<style>
+ body{font-family:sans-serif;max-width:640px;margin:2em auto;padding:0 1em}
+ label{display:block;margin:1em 0 .2em}
+ input[type=range]{width:100%}
+ fieldset{margin:1em 0}
+ .warn{background:#fff3cd;padding:.7em;border-radius:6px}
+</style>
+</head>
+<body>
+<h1>聴覚過敏 聞こえ方シミュレーター</h1>
+<p class="warn">⚠ 小さい音量から始めてください。耳鳴り音・ノイズは大きな音になり得ます。これは個人差の大きい感じ方の「一例」の再現であり、医学的に正確な再現ではありません。</p>
+
+<fieldset><legend>音源</legend>
+ <select id="src">
+  <option value="./sounds/keyboard.mp3">キーボード音</option>
+  <option value="./sounds/printer.mp3">プリンター音</option>
+ </select>
+ <button id="play">▶ 再生</button>
+ <button id="stop">■ 停止</button>
+ <label><input type="checkbox" id="bypass"> フィルタを無効(元の音)</label>
+</fieldset>
+
+<fieldset><legend>高周波成分</legend>
+ <label>強調/減衰 <output id="hsGainV"></output> dB</label>
+ <input type="range" id="hsGain" min="-30" max="20" value="0">
+ <label>中心周波数 <output id="hsFreqV"></output> Hz</label>
+ <input type="range" id="hsFreq" min="2000" max="20000" step="100" value="6000">
+ <label>帯域の鋭さ(Q) <output id="hsQV"></output></label>
+ <input type="range" id="hsQ" min="0.3" max="10" step="0.1" value="1">
+</fieldset>
+
+<fieldset><legend>耳鳴り風の音</legend>
+ <label>音量 <output id="tinGainV"></output></label>
+ <input type="range" id="tinGain" min="0" max="100" value="0">
+ <label>周波数 <output id="tinFreqV"></output> Hz</label>
+ <input type="range" id="tinFreq" min="1000" max="14000" step="100" value="8000">
+</fieldset>
+
+<fieldset><legend>ホワイトノイズ</legend>
+ <label>音量 <output id="noiseV"></output></label>
+ <input type="range" id="noise" min="0" max="100" value="0">
+</fieldset>
+
+<fieldset><legend>エコー</legend>
+ <label>量 <output id="echoMixV"></output></label>
+ <input type="range" id="echoMix" min="0" max="100" value="0">
+ <label>遅延 <output id="echoTimeV"></output> 秒</label>
+ <input type="range" id="echoTime" min="0.05" max="1" step="0.01" value="0.25">
+ <label>反響の長さ <output id="echoFbV"></output></label>
+ <input type="range" id="echoFb" min="0" max="85" value="40">
+</fieldset>
+
+<fieldset><legend>全体</legend>
+ <label>全体音量 <output id="masterV"></output></label>
+ <input type="range" id="master" min="0" max="100" value="30">
+</fieldset>
+
+<fieldset><legend>プリセット(MySQL)</legend>
+ <input id="presetName" placeholder="プリセット名">
+ <button id="save">保存</button>
+ <select id="presetList"></select>
+ <button id="load">読込</button>
+</fieldset>
+<script src="app.js"></script>
+</body>
+</html>
