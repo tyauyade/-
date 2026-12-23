@@ -78,23 +78,3 @@ $("play").onclick = async () => {
   srcNode.start();
 };
 $("stop").onclick = () => { if (srcNode) { srcNode.stop(); srcNode = null; } };
-
-// ---- プリセット保存(MySQL API) ----
-const getParams = () => Object.fromEntries(ids.map(i => [i, +$(i).value]));
-async function refreshList() {
-  if (!API) return;
-  const list = await (await fetch(API + "/presets")).json();
-  $("presetList").innerHTML = list.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
-}
-$("save").onclick = async () => {
-  if (!API) return alert("API未設定です");
-  await fetch(API + "/presets", {method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({name: $("presetName").value, params: getParams()})});
-  refreshList();
-};
-$("load").onclick = async () => {
-  const p = await (await fetch(API + "/presets/" + $("presetList").value)).json();
-  Object.entries(p.params).forEach(([k, val]) => { $(k).value = val; $(k + "V").value = val; });
-  update();
-};
-refreshList();

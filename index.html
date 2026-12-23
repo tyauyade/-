@@ -1,73 +1,370 @@
-html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>聴覚過敏 聞こえ方シミュレーター</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聴覚過敏｜聞こえ方シミュレーター</title>
+
 <style>
- body{font-family:sans-serif;max-width:640px;margin:2em auto;padding:0 1em}
- label{display:block;margin:1em 0 .2em}
- input[type=range]{width:100%}
- fieldset{margin:1em 0}
- .warn{background:#fff3cd;padding:.7em;border-radius:6px}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #f5f8fc;
+  --panel: #ffffff;
+  --panel-light: #f1f5fa;
+  --border: #e3eaf2;
+  --text: #1d2b40;
+  --muted: #718096;
+  --accent: #2589d8;
+  --accent2: #62b5f5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 48px 20px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #e9f5ff 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Inter', 'Noto Sans JP', sans-serif;
+  line-height: 1.7;
+}
+
+.container {
+  max-width: 760px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: clamp(25px, 5vw, 36px);
+  line-height: 1.4;
+  letter-spacing: .03em;
+  margin: 0;
+  font-weight: 800;
+  color: #172d49;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.warning {
+  background: #fff9eb;
+  border: 1px solid #f4dfad;
+  border-radius: 12px;
+  padding: 16px 18px;
+  color: #8a6421;
+  font-size: 12px;
+  line-height: 1.9;
+  margin-bottom: 26px;
+}
+
+.section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 23px;
+  margin-bottom: 16px;
+  box-shadow: 0 5px 20px rgba(35, 70, 110, .055);
+  transition: .2s ease;
+}
+
+.section:hover {
+  box-shadow: 0 8px 26px rgba(35, 70, 110, .09);
+  border-color: #cbdff2;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #203b5c;
+  margin-bottom: 20px;
+}
+
+.section-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #eaf5ff;
+  color: var(--accent);
+  font-size: 18px;
+}
+
+select {
+  width: 100%;
+  padding: 13px 14px;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37,137,216,.12);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button {
+  flex: 1;
+  border: none;
+  border-radius: 9px;
+  padding: 13px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+#play {
+  color: white;
+  background: linear-gradient(100deg, #2589d8, #53b1ed);
+  box-shadow: 0 4px 12px rgba(37,137,216,.2);
+}
+
+#stop {
+  color: #52647a;
+  background: #edf2f7;
+  border: 1px solid #dfe7f0;
+}
+
+button:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+label {
+  display: block;
+  color: #52647a;
+  font-size: 13px;
+  margin: 18px 0 7px;
+}
+
+label:first-child {
+  margin-top: 0;
+}
+
+output {
+  float: right;
+  color: #2589d8;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 5px;
+  margin: 9px 0;
+  border-radius: 10px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: #dce6f0;
+  outline: none;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid white;
+  box-shadow: 0 1px 5px rgba(37,137,216,.35);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid white;
+  box-shadow: 0 1px 5px rgba(37,137,216,.35);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.checkbox input {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+footer {
+  text-align: center;
+  color: #9aaabd;
+  font-size: 11px;
+  margin-top: 35px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 30px 14px;
+  }
+
+  .section {
+    padding: 19px 16px;
+  }
+
+  .warning {
+    padding: 13px;
+  }
+}
 </style>
 </head>
+
 <body>
-<h1>聴覚過敏 聞こえ方シミュレーター</h1>
-<p class="warn">⚠ 小さい音量から始めてください。耳鳴り音・ノイズは大きな音になり得ます。これは個人差の大きい感じ方の「一例」の再現であり、医学的に正確な再現ではありません。</p>
+<div class="container">
 
-<fieldset><legend>音源</legend>
- <select id="src">
-  <option value="./sounds/keyboard.mp3">キーボード音</option>
-  <option value="./sounds/printer.mp3">プリンター音</option>
- </select>
- <button id="play">▶ 再生</button>
- <button id="stop">■ 停止</button>
- <label><input type="checkbox" id="bypass"> フィルタを無効(元の音)</label>
-</fieldset>
+<header>
+  <div class="eyebrow">AUDIO EXPERIENCE LAB</div>
+  <h1>聴覚過敏<br>聞こえ方シミュレーター</h1>
+  <p class="subtitle">
+    音の感じ方の違いを体験するオーディオシミュレーション
+  </p>
+</header>
 
-<fieldset><legend>高周波成分</legend>
- <label>強調/減衰 <output id="hsGainV"></output> dB</label>
- <input type="range" id="hsGain" min="-30" max="20" value="0">
- <label>中心周波数 <output id="hsFreqV"></output> Hz</label>
- <input type="range" id="hsFreq" min="2000" max="20000" step="100" value="6000">
- <label>帯域の鋭さ(Q) <output id="hsQV"></output></label>
- <input type="range" id="hsQ" min="0.3" max="10" step="0.1" value="1">
-</fieldset>
+<div class="warning">
+  ⚠ 安全上の注意<br>
+  小さい音量から始めてください。耳鳴り音・ノイズは大きな音になり得ます。
+  これは個人差の大きい感じ方の「一例」の再現であり、
+  医学的に正確な再現ではありません。違和感や不快感があれば直ちに停止してください。
+</div>
 
-<fieldset><legend>耳鳴り風の音</legend>
- <label>音量 <output id="tinGainV"></output></label>
- <input type="range" id="tinGain" min="0" max="100" value="0">
- <label>周波数 <output id="tinFreqV"></output> Hz</label>
- <input type="range" id="tinFreq" min="1000" max="14000" step="100" value="8000">
-</fieldset>
+<section class="section">
+  <div class="section-title">
+    <span class="section-icon">♫</span>
+    音源設定
+  </div>
 
-<fieldset><legend>ホワイトノイズ</legend>
- <label>音量 <output id="noiseV"></output></label>
- <input type="range" id="noise" min="0" max="100" value="0">
-</fieldset>
+  <select id="src">
+    <option value="./sounds/keyboard.mp3">キーボード音</option>
+    <option value="./sounds/printer.mp3">プリンター音</option>
+  </select>
 
-<fieldset><legend>エコー</legend>
- <label>量 <output id="echoMixV"></output></label>
- <input type="range" id="echoMix" min="0" max="100" value="0">
- <label>遅延 <output id="echoTimeV"></output> 秒</label>
- <input type="range" id="echoTime" min="0.05" max="1" step="0.01" value="0.25">
- <label>反響の長さ <output id="echoFbV"></output></label>
- <input type="range" id="echoFb" min="0" max="85" value="40">
-</fieldset>
+  <div class="actions">
+    <button id="play">▶ 再生</button>
+    <button id="stop">■ 停止</button>
+  </div>
 
-<fieldset><legend>全体</legend>
- <label>全体音量 <output id="masterV"></output></label>
- <input type="range" id="master" min="0" max="100" value="30">
-</fieldset>
+  <label class="checkbox">
+    <input type="checkbox" id="bypass">
+    フィルタを無効にする（元の音）
+  </label>
+</section>
 
-<fieldset><legend>プリセット(MySQL)</legend>
- <input id="presetName" placeholder="プリセット名">
- <button id="save">保存</button>
- <select id="presetList"></select>
- <button id="load">読込</button>
-</fieldset>
+<section class="section">
+  <div class="section-title">
+    <span class="section-icon">〰</span>
+    高周波成分
+  </div>
+
+  <label>強調 / 減衰 <output id="hsGainV"></output> dB</label>
+  <input type="range" id="hsGain" min="-30" max="20" value="0">
+
+  <label>中心周波数 <output id="hsFreqV"></output> Hz</label>
+  <input type="range" id="hsFreq" min="2000" max="20000" step="100" value="6000">
+
+  <label>帯域の鋭さ（Q） <output id="hsQV"></output></label>
+  <input type="range" id="hsQ" min="0.3" max="10" step="0.1" value="1">
+</section>
+
+<section class="section">
+  <div class="section-title">
+    <span class="section-icon">◉</span>
+    耳鳴り風の音
+  </div>
+
+  <label>音量 <output id="tinGainV"></output></label>
+  <input type="range" id="tinGain" min="0" max="100" value="0">
+
+  <label>周波数 <output id="tinFreqV"></output> Hz</label>
+  <input type="range" id="tinFreq" min="1000" max="14000" step="100" value="8000">
+</section>
+
+<section class="section">
+  <div class="section-title">
+    <span class="section-icon">◌</span>
+    ホワイトノイズ
+  </div>
+
+  <label>音量 <output id="noiseV"></output></label>
+  <input type="range" id="noise" min="0" max="100" value="0">
+</section>
+
+<section class="section">
+  <div class="section-title">
+    <span class="section-icon">◎</span>
+    エコー・反響
+  </div>
+
+  <label>量 <output id="echoMixV"></output></label>
+  <input type="range" id="echoMix" min="0" max="100" value="0">
+
+  <label>遅延 <output id="echoTimeV"></output> 秒</label>
+  <input type="range" id="echoTime" min="0.05" max="1" step="0.01" value="0.25">
+
+  <label>反響の長さ <output id="echoFbV"></output></label>
+  <input type="range" id="echoFb" min="0" max="85" value="40">
+</section>
+
+<section class="section">
+  <div class="section-title">
+    <span class="section-icon">◖</span>
+    マスター音量
+  </div>
+
+  <label>全体音量 <output id="masterV"></output></label>
+  <input type="range" id="master" min="0" max="100" value="30">
+</section>
+
+<footer>
+  AUDIO EXPERIENCE LAB / HEARING SENSITIVITY SIMULATOR
+</footer>
+
+</div>
+
 <script src="app.js"></script>
 </body>
 </html>
